@@ -77,8 +77,7 @@ def plot_graph(series_dict, title, ylabel, hline_at=None, vline_at=None):
     
     
     
-    
-    
+      
 with open(exp_path, "rb") as f:
     obj = pickle.load(f)
     
@@ -86,7 +85,28 @@ with open(exp_path, "rb") as f:
 for k, v in obj.items():
     print(k, v.shape, type(v))
     
+
+def get_prototypical_net_result():    
     
+    avg_over = 100
+    path = r"C:/Users/gauthambekal93/Research/query-only-attention-for-continual-learning/results/cifar_100/augmentation/prototypical_network/fifo_buffer/0/0/result.pkl"
+          
+    with open(path, "rb") as f:
+        raw_obj = pickle.load(f)
+    
+    prequential_accuracy = list( raw_obj['prequential_accuracy'].values() )
+    forward_accuracy = list( raw_obj['forward_accuracy'].values() )
+    
+    obj['prequential_proto_acc'] = np.array( [np.mean(prequential_accuracy[i: i +avg_over]) for i  in range( 0, len(prequential_accuracy) , avg_over ) ])
+    obj['prequential_proto_std'] = np.array([0] * len(obj['prequential_proto_acc']))
+    
+    obj['fwd_proto_acc'] = np.array([np.mean(forward_accuracy[i: i +avg_over]) for i  in range( 0, len(forward_accuracy) , avg_over ) ])    
+    obj['fwd_proto_std'] = np.array([0] * len( obj['fwd_proto_acc']))
+    
+    
+get_prototypical_net_result()
+
+
 plot_graph({ 
             "BP":  (obj['prequential_bp_acc'], obj['prequential_bp_std'], {"color":"skyblue", "linestyle": "-",  "marker": "d"}),
             "CBP":  (obj['prequential_cbp_acc'], obj['prequential_cbp_std'], {"color":"yellow", "linestyle": "-",  "marker": "s"}),
@@ -97,7 +117,7 @@ plot_graph({
             "DarkExp":  (obj['prequential_dark_exp_acc'], obj['prequential_dark_exp_std'], {"color":"magenta", "linestyle": "-",  "marker": "s"}),
             "Q-CL":  (obj['prequential_qcl_acc'], obj['prequential_qcl_std'], {"color":"black", "linestyle": "-",  "marker": "s"}),
             "Full-Attn":  (obj['prequential_fatt_acc'], obj['prequential_fatt_std'], {"color":"red", "linestyle": "-",  "marker": "s"}),
-
+            "Proto-Net":  (obj['prequential_proto_acc'], obj['prequential_proto_std'], {"color":"green", "linestyle": "-",  "marker": "s"}),
             },
              title="Online Cifar 100 - Prequential Accuracy",
              ylabel = "Accuracy")    
@@ -115,7 +135,7 @@ plot_graph({
             "DarkExp":  (obj['fwd_dark_exp_acc'], obj['fwd_dark_exp_std'], {"color":"magenta", "linestyle": "-",  "marker": "s"}),
             "Q-CL":  (obj['fwd_qcl_acc'], obj['fwd_qcl_std'], {"color":"black", "linestyle": "-",  "marker": "s"}),
             "Full-Attn":  (obj['fwd_fatt_acc'], obj['fwd_fatt_std'], {"color":"red", "linestyle": "-",  "marker": "s"}),
-
+            "Proto-Net":  (obj['fwd_proto_acc'], obj['fwd_proto_std'], {"color":"green", "linestyle": "-",  "marker": "s"}),
             },
              title="Online Cifar 100 - Forward Accuracy",
              ylabel = "Accuracy")

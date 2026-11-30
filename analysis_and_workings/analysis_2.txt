@@ -90,6 +90,38 @@ Label  8 distance 0.0017398754134774208
 Label  9 distance 0.0017083269776776433
 
 
+Label  0 distance 0.0327463261783123
+Label  1 distance 0.04838849604129791
+Label  2 distance 0.05380180478096008
+Label  3 distance 0.023831134662032127
+Label  4 distance 0.02305837720632553
+Label  5 distance 0.029778949916362762
+Label  6 distance 0.021021511405706406
+Label  7 distance 0.03824818506836891
+Label  8 distance 0.0374300591647625
+Label  9 distance 0.02609451301395893
+
+Label  0 distance 0.024895139038562775
+Label  1 distance 0.04442359134554863
+Label  2 distance 0.04759629815816879
+Label  3 distance 0.02070753648877144
+Label  4 distance 0.01769155263900757
+Label  5 distance 0.02631118707358837
+Label  6 distance 0.016980087384581566
+Label  7 distance 0.027763063088059425
+Label  8 distance 0.03102407418191433
+Label  9 distance 0.021137850359082222
+
+Label  0 distance 0.019863136112689972
+Label  1 distance 0.03796003386378288
+Label  2 distance 0.03477859869599342
+Label  3 distance 0.016600321978330612
+Label  4 distance 0.01254792045801878
+Label  5 distance 0.022840533405542374
+Label  6 distance 0.013502859510481358
+Label  7 distance 0.02056064084172249
+Label  8 distance 0.021006988361477852
+Label  9 distance 0.017276573926210403
 ================================================================================================================================================================================================================================
 
 Distance metric: Euclidian distance 

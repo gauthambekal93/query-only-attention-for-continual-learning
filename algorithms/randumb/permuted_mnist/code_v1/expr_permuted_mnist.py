@@ -47,9 +47,9 @@ def import_modules():
     from algorithms.randumb.permuted_mnist.code_v1.runner import Runner 
     from algorithms.randumb.permuted_mnist.code_v1.checkpoint_manager import CheckpointManager 
     #from algorithms.randumb.permuted_mnist.code_v1.neural_networks import ERNetwork
-    from algorithms.randumb.permuted_mnist.code_v1.randumb import RanDumb
+    from algorithms.randumb.permuted_mnist.code_v1.randumb import RanDumb_KernelNCM
     
-    global  ERNetwork, DataManager, Runner, CheckpointManager, RanDumb
+    global  ERNetwork, DataManager, Runner, CheckpointManager, RanDumb_KernelNCM
     
     
     
@@ -60,7 +60,7 @@ class TrainContext:
 
         #self.net = ERNetwork(input_size=input_size, num_features=num_features, num_outputs=classes_per_task)
         
-        self.net = RanDumb(input_size, num_outputs = total_classes, num_features=25000, gamma=1.0, ridge=1e-6, device=self.device )
+        self.net = RanDumb_KernelNCM(input_size, num_outputs = total_classes, num_features=25000, gamma=1.0, ridge=1e-6, device=self.device )
         
         #self.net.to(self.device)
         

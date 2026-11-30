@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Created on Thu Mar 12 16:56:10 2026
+Created on Sun Sep 13 19:43:33 2026
 
 @author: gauthambekal93
 """
+
+        
+     
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -14,30 +17,56 @@ class ERNetwork(nn.Module):
     def __init__(self, input_size, embedding_features):
         super().__init__()
         self.relu = nn.ReLU()        
-        self.embedding_fc1 = nn.Linear(input_size, embedding_features)
 
-        self.embedding_fc2 = nn.Linear(embedding_features , embedding_features)
+        self.embedding_fc1 = nn.Linear(input_size, 70)
 
+        self.embedding_fc2 = nn.Linear(70 , 35)
+           
+        self.embedding_fc3 = nn.Linear(35 , 35)
+           
+        self.embedding_fc4 = nn.Linear(35 , 35)
+           
+        self.embedding_f5 = nn.Linear(35 , 35)
+        
         # Initialization
         nn.init.kaiming_uniform_(self.embedding_fc1.weight, nonlinearity='relu')
         nn.init.zeros_(self.embedding_fc1.bias)
         
-        nn.init.kaiming_uniform_(self.embedding_fc2.weight, nonlinearity='linear')
+        nn.init.kaiming_uniform_(self.embedding_fc2.weight, nonlinearity='relu')
         nn.init.zeros_(self.embedding_fc2.bias)
 
-
-
+        nn.init.kaiming_uniform_(self.embedding_fc3.weight, nonlinearity='relu')
+        nn.init.zeros_(self.embedding_fc3.bias)
+        
+        nn.init.kaiming_uniform_(self.embedding_fc4.weight, nonlinearity='relu')
+        nn.init.zeros_(self.embedding_fc4.bias)
+        
+        nn.init.kaiming_uniform_(self.embedding_f5.weight, nonlinearity='linear')
+        nn.init.zeros_(self.embedding_f5.bias)
+        
 
     def classify_images(self, query_x, support_x, support_y):
             
             query_embedding = self.relu(self.embedding_fc1(query_x))
             
-            query_embedding = self.embedding_fc2(query_embedding)
+            query_embedding = self.relu(self.embedding_fc2(query_embedding))
+            
+            query_embedding = self.relu(self.embedding_fc3(query_embedding))
+            
+            query_embedding = self.relu(self.embedding_fc4(query_embedding))
+            
+            query_embedding = self.embedding_f5(query_embedding)
+            
             
             support_embedding = self.relu(self.embedding_fc1(support_x))
             
-            support_embedding = self.embedding_fc2(support_embedding)
+            support_embedding = self.relu(self.embedding_fc2(support_embedding))
             
+            support_embedding = self.relu(self.embedding_fc3(support_embedding))
+            
+            support_embedding = self.relu(self.embedding_fc4(support_embedding))
+            
+            support_embedding = self.embedding_f5(support_embedding)
             
             #ELEMENT WISE ADDITION OF SUPPORT VECTORS FOR RELATION NETWORK
             support_embedding = torch.matmul(support_embedding.T, support_y.float()).T
@@ -105,4 +134,4 @@ class ERNetwork(nn.Module):
     
     
     
-    
+            

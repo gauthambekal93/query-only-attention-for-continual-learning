@@ -139,7 +139,7 @@ plot_graph({
             "BP: Prequential Accurcy":  (prequential_bp_acc, prequential_bp_std, {"color":"green", "linestyle": "-",  "marker": "d"}),
             "BP: Backward Accurcy":  (bwd_bp_acc, bwd_bp_std, {"color":"blue", "linestyle": "-",  "marker": "d"}),
             },
-             title="Augmented CIFAR 100 - Forward Accuracy ",
+             title="Augmented Tiny Image Net 200 - Accuracy ",
              ylabel = "Accuracy")
 
 
