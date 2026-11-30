@@ -1,6 +1,6 @@
 import os
 import sys
-sys.path.append("C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/common/codes")
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../common/codes"))
 import json
 import copy
 import argparse

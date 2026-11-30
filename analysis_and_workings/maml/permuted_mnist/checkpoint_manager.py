@@ -88,7 +88,7 @@ class CheckpointManager:
         
         
         '''
-        model_path = r"C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/results/permuted_mnist/maml/4/2/model.pth"
+        model_path = os.path.join(root, "results/permuted_mnist/maml/4/2/model.pth")
               
         model = torch.load(model_path,  map_location = train_context.device)
           

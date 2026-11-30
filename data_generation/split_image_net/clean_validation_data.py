@@ -17,18 +17,18 @@ import torch
 
 target_folder = './tiny-imagenet-200/val/'
 
-target_folder = r"C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/datasets/split_image_net/tiny-imagenet-200/val/"
+target_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../datasets/split_image_net/tiny-imagenet-200/val/")
 
 val_dict = {}
 
-with open(r"C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/datasets/split_image_net/tiny-imagenet-200/val/val_annotations.txt", 'r') as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../datasets/split_image_net/tiny-imagenet-200/val/val_annotations.txt"), 'r') as f:
     for line in f.readlines():
         split_line = line.split('	')
         val_dict[split_line[0]] = split_line[1]
         
 
         
-paths = glob.glob(r"C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/datasets/split_image_net/tiny-imagenet-200/val/images/*")
+paths = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../datasets/split_image_net/tiny-imagenet-200/val/images/*"))
 for path in paths:
     file = path.split('\\')[-1]
     folder = val_dict[file]

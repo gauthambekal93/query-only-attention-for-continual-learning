@@ -18,3 +18,17 @@ results/tiny_image_net
 tiny_imagenet
 results/imagenet_1k_augmentation
 Paper/neurips_main_track/Cited_Papers
+
+# Python
+__pycache__/
+*.pyc
+
+# Local data, results and checkpoints
+datasets/
+results/
+data/
+*.pth
+~$*
+
+# Unpublished manuscripts
+Paper/

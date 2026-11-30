@@ -1,6 +1,7 @@
 import sys
 
-sys.path.append("C:/Users/gauthambekal93/Research/continual_learning/plasticity_analysis/Experiments_V1")  
+import os
+sys.path.append(os.environ.get("LOP_PATH", ""))  
 
 import json
 import pickle

@@ -7,7 +7,7 @@ Created on Sun Apr 19 19:41:46 2026
 
 import os
 
-os.environ["KAGGLEHUB_CACHE"] = r"C:/Users/gauthambekal93/Research/query-only-attention-for-continual-learning/datasets/imagenet_1k"
+os.environ["KAGGLEHUB_CACHE"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../datasets/imagenet_1k")
 
 import kagglehub
 

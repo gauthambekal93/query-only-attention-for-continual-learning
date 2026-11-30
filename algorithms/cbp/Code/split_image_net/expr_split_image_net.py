@@ -19,8 +19,8 @@ sys.path.append(str(BASE_DIR / "common" / "codes"))
 sys.path.append(str(BASE_DIR / "algorithms" / "cbp"/ "Code"/"split_image_net"))
 
 
-#sys.path.append("C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/common/codes")
-#sys.path.append("C:/Users/gauthambekal93/Research/continual_learning/loss_of_plasticity_and_forgetting/algorithms/cbp/Code/split_image_net")
+#sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../common/codes"))
+#sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 
 import json
